@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PokePings Queue</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header class="top">
+  <img src="icons/48.png" alt="" width="24" height="24">
+  <h1>PokePings <span>Queue</span></h1>
+</header>
+
+<section class="block" id="setup">
+  <label class="field">
+    <span>Store link</span>
+    <input id="url" type="url" placeholder="https://www.costco.com/…" autocomplete="off" spellcheck="false">
+  </label>
+  <div class="row">
+    <label class="field small">
+      <span>How many queues</span>
+      <input id="total" type="number" min="1" max="200" value="20">
+    </label>
+  </div>
+  <fieldset class="field picks">
+    <legend>Tabs at a time</legend>
+    <div class="seg">
+      <label><input type="radio" name="size" value="1"><span>1</span></label>
+      <label><input type="radio" name="size" value="2"><span>2</span></label>
+      <label><input type="radio" name="size" value="3"><span>3</span></label>
+      <label><input type="radio" name="size" value="4" checked><span>4</span></label>
+      <label><input type="radio" name="size" value="6"><span>6</span></label>
+      <label><input type="radio" name="size" value="8"><span>8</span></label>
+    </div>
+    <small id="size-hint">4 is best</small>
+  </fieldset>
+  <label class="switch">
+    <input id="auto" type="checkbox" checked>
+    <span class="knob"></span>
+    <span>Hold each one once it's in line</span>
+  </label>
+  <button id="start" class="go">Start · 20 queues</button>
+  <p class="error" id="error" hidden></p>
+</section>
+
+<section class="block run" id="run" hidden>
+  <p id="run-text"></p>
+  <div class="buttons">
+    <button id="done" class="go">Done, next ones</button>
+    <button id="stop" class="quiet">Stop</button>
+  </div>
+</section>
+
+<section class="block list">
+  <div class="list-head">
+    <h2>Queues <span id="count"></span></h2>
+    <button id="drop-all" class="quiet danger" hidden>Drop all</button>
+  </div>
+  <p class="empty" id="empty">No queues yet. Paste a store link and press Start. Each queue opens in its own container, so it joins as a new visitor.</p>
+  <ol id="queues"></ol>
+</section>
+
+<script src="panel.js"></script>
+</body>
+</html>
