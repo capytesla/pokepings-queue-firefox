@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "PokePings Queue",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Hold lots of store waiting-room queues in Firefox. Every queue gets its own container, so each one is a fresh visitor with its own place in line.",
   "browser_specific_settings": {
     "gecko": {

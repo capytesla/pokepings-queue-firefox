@@ -17,13 +17,15 @@ const clean = (value) => value.replace(/\s+/g, ' ').trim();
 
 /**
  * null, or { kind: 'wait', text } (in line; the site's own estimate), { kind: 'early', seconds, starts } (the queue has
- * not started), { kind: 'turn' } (let in), { kind: 'check' } (the robot check: only the person answers it).
+ * not started), { kind: 'turn' } (let in), { kind: 'check' } (the robot check: only the person answers it),
+ * { kind: 'ended' } (the queue is over: sold out or closed).
  */
 function parseQueue(raw) {
   if (typeof raw !== 'string' || !raw) return null;
   const text = raw.replace(/\r/g, '');
   if (/i['’]?m not a robot|verify (?:that )?you are (?:a )?human|confirm you are human/i.test(text)
     && !/estimated time to enter/i.test(text)) return { kind: 'check' };
+  if (/the event has ended|sold out due to overwhelming demand|this (?:event|sale|queue) has (?:now )?(?:ended|closed)/i.test(text)) return { kind: 'ended' };
   if (/\bit['’]?s your turn\b|you['’]?re (?:now )?being redirected|you have \d+ minutes to complete your purchase/i.test(text)
     && !/when it['’]?s your turn/i.test(text)) return { kind: 'turn' };
   const wait = /(?:estimated time to enter|estimated wait time(?: is)?|your estimated wait time is)\s*:?[ \t]*\n?[ \t]*([^\n]{1,60})/i.exec(text);

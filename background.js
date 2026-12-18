@@ -30,7 +30,7 @@ function changed() {
 }
 function snapshot() {
   return {
-    url: state.url, total: state.total, size: state.size, auto: state.auto, running: state.running, next: state.next,
+    url: state.url, total: state.total, size: state.size, auto: state.auto, running: state.running, next: state.next, ended: Boolean(state.ended),
     queues: state.queues.map((q) => ({ ...q })),
   };
 }
@@ -193,6 +193,7 @@ async function read(q) {
     notify(`turn-${q.id}`, `${q.name} got let in!`, 'Click to open it. Your time to check out has started.');
     if (q.status === 'held') { await browser.tabs.show(q.tabId).catch(() => {}); q.status = 'open'; }
   }
+  if (found.kind === 'ended') queueEnded();
   if (state.auto && q.batch && q.status === 'open' && (found.kind === 'wait' || found.kind === 'early')) await hold(q);
   if (JSON.stringify([q.kind, q.text, q.progress, q.seconds]) !== before) changed();
 }
@@ -207,6 +208,19 @@ setInterval(async () => {
     await Promise.all(due.map(read));
   } finally { reading = false; }
 }, 1000);
+
+/** The waiting room says the event is over (sold out): the run opens nothing more, and the person is told once. */
+let endedAt = 0;
+function queueEnded() {
+  if (state.running) {
+    state.running = false;
+    state.ended = true;
+    changed();
+  }
+  if (Date.now() - endedAt < 10 * 60e3) return;
+  endedAt = Date.now();
+  notify('ended', 'The queue has ended', 'The waiting room says the event is over (sold out). No more queues will open.');
+}
 
 // ---- Sounds and notifications ------------------------------------------------------------------------------------
 
@@ -278,6 +292,7 @@ async function command(msg) {
       state.size = Math.max(1, Math.min(8, Math.round(Number(msg.size) || 4)));
       state.auto = msg.auto !== false;
       state.next = 0;
+      state.ended = false;
       if (!state.queues.length) state.seq = 0; // numbering starts again at Queue 1
       state.running = true;
       changed();

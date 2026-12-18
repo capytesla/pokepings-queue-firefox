@@ -65,6 +65,7 @@ function statusText(q) {
     case 'wait': return `In queue: ${q.text}`;
     case 'early': return q.seconds != null ? `Early: starts in ${clock(q.seconds)}` : `Early: starts ${q.starts ?? 'soon'}`;
     case 'check': return 'Solve the captcha';
+    case 'ended': return 'Queue ended: sold out';
     default: return 'Loading…';
   }
 }
@@ -95,7 +96,7 @@ function tile(q) {
   li.dataset.id = q.id;
   li.dataset.status = q.status;
   if (q.kind) li.dataset.kind = q.kind;
-  if (q.near && !q.turn) li.dataset.near = '';
+  if (q.near && !q.turn && q.kind !== 'ended') li.dataset.near = '';
   if (q.turn) li.dataset.turn = '';
   li.title = 'Open this queue';
   li.addEventListener('click', () => send({ cmd: 'show', id: q.id }));
@@ -156,6 +157,7 @@ function render() {
   $('drop-all').hidden = view.queues.length === 0;
   $('queues').replaceChildren(...qs.map(tile));
 
+  $('ended').hidden = !view.ended || view.running;
   $('run').hidden = !view.running;
   $('setup').hidden = view.running;
   if (view.running) {
