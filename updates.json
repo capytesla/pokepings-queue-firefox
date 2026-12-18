@@ -1,0 +1,13 @@
+{
+  "addons": {
+    "queue@poke-pings.com": {
+      "updates": [
+        {
+          "version": "0.1.1",
+          "update_link": "https://github.com/capytesla/pokepings-queue-firefox/releases/download/v0.1.1/PokePings-Queue-0.1.1.xpi",
+          "update_hash": "sha256:fa18a86bd356ae07cc989b667ab07e5f5877f51bdd1e20aa07d920045e2e0273"
+        }
+      ]
+    }
+  }
+}
